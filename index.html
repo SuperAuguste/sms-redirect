@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <script>
+        (() => {
+            const params = new URLSearchParams(location.search);
+            
+            const number = params.get("number");
+            if (!number) {
+                alert("Missing number");
+                return;
+            }
+
+            const body = params.get("body");
+            if (!body) {
+                alert("Missing body");
+                return;
+            }
+
+            const target = `sms:${number}?body=${encodeURIComponent(body)}`;
+            location.replace(target);
+        })();
+    </script>
+</body>
+</html>
